@@ -78,6 +78,10 @@ export const pt = {
         frontend: "Frontend",
         backend: "Backend",
         items: {
+            chaosparty: {
+                title: "Chaos Party",
+                description: "Jogo de corrida 3D arcade de karts com caos estilo party game: pista em oito, 10 karts por corrida, eventos de caos, drift com mini-turbo, rampas e boost pads. Alpha pública para Android (v0.2, APK).",
+            },
             lovlink: {
                 description: "SaaS para casais. Crie seu próprio site personalizado com contador, fotos, música e mensagem especial.",
             },
