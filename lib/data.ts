@@ -36,6 +36,17 @@ export const projects = [
         ],
     },
     {
+        id: "chaosparty",
+        title: "Chaos Party",
+        description: "3D arcade kart racer with party-game chaos: an eight-shaped track, 10 karts per race, chaos events, drift mini-turbos, ramps and boost pads. Public Android alpha (v0.2, APK).",
+        technologies: ["Godot", "GDScript", "Mobile Renderer"],
+        githubRepos: [
+            { label: "Repository", url: "https://github.com/Uzzoper/chaos-party-alpha" },
+        ],
+        demoUrl: "https://uzzoper.github.io/chaos-party-alpha/",
+        imageUrl: "/chaos-party.png",
+    },
+    {
         id: "flappynaruu",
         title: "Flappy Naruu",
         description: "A fun Flappy Bird-style game built from zero with modern web technologies.",
