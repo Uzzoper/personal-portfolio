@@ -44,13 +44,12 @@ export const pt = {
         educationTitle: "Educação",
         education: [
             {
-                degree: "Engenharia de Software",
+                degree: "Bacharelado em Engenharia de Software",
                 institution: "UniCesumar",
-                period: "2024 - Presente",
-                status: "Presente",
+                period: "2024 - 2027",
             },
             {
-                degree: "Engenharia Elétrica",
+                degree: "Bacharelado em Engenharia Elétrica",
                 institution: "UTFPR - Universidade Tecnológica Federal do Paraná",
                 period: "2020 - 2024",
                 note: "Disciplinas concluídas até o 6º semestre. Decidi trancar o curso para dedicar totalmente minha carreira à Engenharia de Software, movido pela minha paixão por tecnologia e pela construção de sistemas digitais escaláveis.",
@@ -77,6 +76,7 @@ export const pt = {
         repository: "Repositório",
         frontend: "Frontend",
         backend: "Backend",
+        showMore: "Ver mais projetos",
         items: {
             chaosparty: {
                 title: "Chaos Party",

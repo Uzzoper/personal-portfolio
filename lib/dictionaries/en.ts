@@ -44,13 +44,12 @@ export const en = {
         educationTitle: "Education",
         education: [
             {
-                degree: "Software Engineering",
+                degree: "Bachelor's in Software Engineering",
                 institution: "UniCesumar",
-                period: "2024 - Present",
-                status: "Present",
+                period: "2024 - 2027",
             },
             {
-                degree: "Electrical Engineering",
+                degree: "Bachelor's in Electrical Engineering",
                 institution: "UTFPR - Federal Technological University of Paraná",
                 period: "2020 - 2024",
                 note: "Coursework completed through the 6th semester. I chose to discontinue the program to fully dedicate my career to Software Engineering, driven by my passion for tech and building scalable digital systems.",
@@ -77,6 +76,7 @@ export const en = {
         repository: "Repository",
         frontend: "Frontend",
         backend: "Backend",
+        showMore: "Show more projects",
         items: {
             chaosparty: {
                 title: "Chaos Party",

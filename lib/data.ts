@@ -43,7 +43,7 @@ export const projects = [
         githubRepos: [
             { label: "Repository", url: "https://github.com/Uzzoper/chaos-party-alpha" },
         ],
-        demoUrl: "https://uzzoper.github.io/chaos-party-alpha/",
+        demoUrl: "https://chaospartyalpha.vercel.app/",
         imageUrl: "/chaos-party.png",
     },
     {
