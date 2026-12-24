@@ -1,14 +1,20 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ChevronDown } from "lucide-react";
 import { ProjectCard } from "@/components/ui/project-card";
+import { Button } from "@/components/ui/button";
 import { projects } from "@/lib/data";
 import { useLanguage } from "@/components/language-context";
 import { ProjectTranslation } from "@/lib/dictionaries";
 import { Reveal } from "@/components/ui/reveal";
 
+const INITIAL_VISIBLE_COUNT = 6;
+
 export function Projects() {
   const { dictionary } = useLanguage();
+  const [showAll, setShowAll] = useState(false);
 
   const translatedProjects = projects.map((project) => {
     const key = project.id as keyof typeof dictionary.projects.items;
@@ -22,6 +28,12 @@ export function Projects() {
       description: dictProject?.description || project.description,
     };
   });
+
+  const visibleProjects = showAll
+    ? translatedProjects
+    : translatedProjects.slice(0, INITIAL_VISIBLE_COUNT);
+  const hasMore =
+    translatedProjects.length > INITIAL_VISIBLE_COUNT && !showAll;
 
   return (
     <section id="projects" className="py-20 md:py-32">
@@ -38,18 +50,61 @@ export function Projects() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {translatedProjects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
-            >
-              <ProjectCard {...project} />
-            </motion.div>
-          ))}
+          {visibleProjects.map((project, index) => {
+            const isRevealed = index >= INITIAL_VISIBLE_COUNT;
+            const staggerIndex = isRevealed
+              ? index - INITIAL_VISIBLE_COUNT
+              : index;
+
+            return (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 40 }}
+                {...(isRevealed
+                  ? { animate: { opacity: 1, y: 0 } }
+                  : {
+                      whileInView: { opacity: 1, y: 0 },
+                      viewport: { once: true, margin: "-50px" } as const,
+                    })}
+                transition={{
+                  duration: 0.5,
+                  delay: staggerIndex * 0.08,
+                  ease: "easeOut",
+                }}
+              >
+                <ProjectCard {...project} />
+              </motion.div>
+            );
+          })}
         </div>
+
+        <AnimatePresence>
+          {hasMore && (
+            <motion.div
+              key="show-more-projects"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="mt-12 flex justify-center"
+            >
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                className="group"
+                onClick={() => setShowAll(true)}
+                aria-expanded={showAll}
+              >
+                {dictionary.projects.showMore}
+                <ChevronDown
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-y-0.5"
+                />
+              </Button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

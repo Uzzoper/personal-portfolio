@@ -76,6 +76,7 @@ export const en = {
         repository: "Repository",
         frontend: "Frontend",
         backend: "Backend",
+        showMore: "Show more projects",
         items: {
             chaosparty: {
                 title: "Chaos Party",

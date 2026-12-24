@@ -76,6 +76,7 @@ export const pt = {
         repository: "Repositório",
         frontend: "Frontend",
         backend: "Backend",
+        showMore: "Ver mais projetos",
         items: {
             chaosparty: {
                 title: "Chaos Party",
